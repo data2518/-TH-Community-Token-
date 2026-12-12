@@ -18,5 +18,5 @@ display_decimals=2
 name="TECDPNA"
 desc="เหรียญสำหรับชุมชนในเครือข่ายสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย ใช้ทดลองแลกเปลี่ยนสินค้าและบริการ เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และสนับสนุนกิจกรรมการเรียนรู้ในระบบนิเวศ Pi Network"
 conditions="เหรียญทดสอบสำหรับใช้งานในระบบนิเวศ Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน"
-image="https://mainsthaicommunity.vercel.app/logo.jpg"
+image="https://https://raw.githubusercontent.com/data2518/-TH-Community-Token-/refs/heads/main/public/logo.jpg"
 is_asset_anchored=false
