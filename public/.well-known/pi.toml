@@ -7,8 +7,8 @@ ACCOUNTS=[
 
 [DOCUMENTATION]
 ORG_NAME="สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย"
-ORG_URL="https://thaicommunit.vercel.app"
-ORG_LOGO="https://thaicommunit.vercel.app/logo.jpg"
+ORG_URL="https://mainsthaicommunity.vercel.app"
+ORG_LOGO="https://mainsthaicommunity.vercel.app/logo.jpg"
 ORG_DESCRIPTION="องค์กรไม่แสวงหากำไร ส่งเสริมการเรียนรู้ พัฒนาเครือข่าย และสนับสนุนการใช้เทคโนโลยี Pi Network เพื่อยกระดับเศรษฐกิจชุมชนไทย ด้วยการอบรมโดยวิทยากรจิตอาสา ช่วยเหลือสมาชิกด้าน KYC และส่งเสริมการแลกเปลี่ยนสินค้าและบริการด้วย Pi ในระดับหมู่บ้าน ตำบล อำเภอ และจังหวัด"
 
 [[CURRENCIES]]
@@ -18,5 +18,5 @@ display_decimals=2
 name="TECDPNA"
 desc="เหรียญสำหรับชุมชนในเครือข่ายสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย ใช้ทดลองแลกเปลี่ยนสินค้าและบริการ เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และสนับสนุนกิจกรรมการเรียนรู้ในระบบนิเวศ Pi Network"
 conditions="เหรียญทดสอบสำหรับใช้งานในระบบนิเวศ Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน"
-image="https://thaicommunit.vercel.app/logo.jpg"
+image="https://mainsthaicommunity.vercel.app/logo.jpg"
 is_asset_anchored=false
