@@ -19,5 +19,5 @@ display_decimals=2
 name="TH Community Token"
 desc="เหรียญสำหรับชุมชนในเครือข่ายสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย ใช้ทดลองแลกเปลี่ยนสินค้าและบริการ เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และสนับสนุนกิจกรรมการเรียนรู้ในระบบนิเวศ Pi Network"
 conditions="เหรียญทดสอบสำหรับใช้งานในระบบนิเวศ Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน"
-image="https://your-domain.vercel.app/logo.png"
+image="https://raw.githubusercontent.com/data2518/-TH-Community-Token-/d78222efcaa4745aa26bd042c83fb65d54be90ed/logo.jpg"
 is_asset_anchored=false
