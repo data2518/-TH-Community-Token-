@@ -3,7 +3,7 @@ VERSION="2.0.0"
 
 # บัญชีหลักที่ได้รับอนุญาตให้ออกเหรียญ (แก้ไขเป็น Issuer Public Key ของคุณ)
 ACCOUNTS=[
-  "GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  "GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS"
 ]
 
 [DOCUMENTATION]
@@ -13,10 +13,10 @@ ORG_LOGO="https://your-domain.vercel.app/logo.png"
 ORG_DESCRIPTION="องค์กรไม่แสวงหากำไร ส่งเสริมการเรียนรู้ พัฒนาเครือข่าย และสนับสนุนการใช้เทคโนโลยี Pi Network เพื่อยกระดับเศรษฐกิจชุมชนไทย ด้วยการอบรมโดยวิทยากรจิตอาสา ช่วยเหลือสมาชิกด้าน KYC และส่งเสริมการแลกเปลี่ยนสินค้าและบริการด้วย Pi ในระดับหมู่บ้าน ตำบล อำเภอ และจังหวัด"
 
 [[CURRENCIES]]
-code="TH"
-issuer="GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+code="TECDPNA"
+issuer="GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS"
 display_decimals=2
-name="TH Community Token"
+name="TECDPNA"
 desc="เหรียญสำหรับชุมชนในเครือข่ายสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย ใช้ทดลองแลกเปลี่ยนสินค้าและบริการ เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และสนับสนุนกิจกรรมการเรียนรู้ในระบบนิเวศ Pi Network"
 conditions="เหรียญทดสอบสำหรับใช้งานในระบบนิเวศ Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน"
 image="https://raw.githubusercontent.com/data2518/-TH-Community-Token-/d78222efcaa4745aa26bd042c83fb65d54be90ed/logo.jpg"
