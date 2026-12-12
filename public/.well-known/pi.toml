@@ -8,7 +8,7 @@ ACCOUNTS=[
 [DOCUMENTATION]
 ORG_NAME="สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย"
 ORG_URL="https://mainsthaicommunity.vercel.app"
-ORG_LOGO="https://https://raw.githubusercontent.com/data2518/-TH-Community-Token-/refs/heads/main/public/.well-known/logo.jpg"
+ORG_LOGO="https://https://https://raw.githubusercontent.com/data2518/-TH-Community-Token-/refs/heads/main/public/logo.jpg"
 ORG_DESCRIPTION="องค์กรไม่แสวงหากำไร ส่งเสริมการเรียนรู้ พัฒนาเครือข่าย และสนับสนุนการใช้เทคโนโลยี Pi Network เพื่อยกระดับเศรษฐกิจชุมชนไทย ด้วยการอบรมโดยวิทยากรจิตอาสา ช่วยเหลือสมาชิกด้าน KYC และส่งเสริมการแลกเปลี่ยนสินค้าและบริการด้วย Pi ในระดับหมู่บ้าน ตำบล อำเภอ และจังหวัด"
 
 [[CURRENCIES]]
