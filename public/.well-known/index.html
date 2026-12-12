@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TECDPNA | สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย</title>
+  <title>TH Community Token | สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย</title>
+  <meta name="description" content="เหรียญทดสอบบน Pi Testnet ของสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรไม่แสวงหากำไร ส่งเสริมการเรียนรู้ เครือข่าย และการใช้ Pi ในเศรษฐกิจชุมชน" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -21,7 +22,7 @@
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       padding: 24px;
     }
@@ -35,11 +36,12 @@
       padding: 36px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-    .header { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+    .header { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
     .logo {
-      width: 76px; height: 76px; border-radius: 16px;
-      object-fit: cover; border: 2px solid var(--pi-gold);
-      flex-shrink: 0; background: #1e1538;
+      width: 72px; height: 72px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--pi-purple), var(--pi-gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: #fff; flex-shrink: 0;
     }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 99px;
@@ -47,29 +49,52 @@
       background: rgba(245, 176, 65, 0.15); color: var(--pi-gold);
       border: 1px solid rgba(245, 176, 65, 0.4); margin-bottom: 6px;
     }
-    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
-    .org-sub { font-size: 14px; color: var(--pi-gold); margin-top: 2px; }
-    .desc { color: var(--text-muted); line-height: 1.65; margin-bottom: 24px; font-size: 14.5px; }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+    .org { color: var(--text-muted); font-size: 14px; margin-top: 2px; }
+    h2 { font-size: 16px; font-weight: 600; color: var(--pi-gold); margin: 28px 0 12px; }
+    .desc { color: var(--text-muted); line-height: 1.7; font-size: 15px; }
+    .statement {
+      margin-top: 24px; padding: 16px 18px; border-left: 3px solid var(--pi-gold);
+      background: rgba(245, 176, 65, 0.06); border-radius: 0 12px 12px 0;
+      font-size: 14px; line-height: 1.7; color: #E2E8F0;
+    }
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pillar {
+      background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-glass);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .pillar strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .pillar span { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    ul.goals { list-style: none; }
+    ul.goals li {
+      position: relative; padding: 8px 0 8px 22px; font-size: 14px; line-height: 1.6;
+      color: #CBD5E1; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    ul.goals li:last-child { border-bottom: none; }
+    ul.goals li::before {
+      content: ""; position: absolute; left: 2px; top: 17px;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--pi-gold);
+    }
     .spec-box {
       background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass);
-      border-radius: 12px; padding: 18px; margin-bottom: 20px;
+      border-radius: 12px; padding: 18px; margin-bottom: 16px;
     }
     .spec-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 13.5px; gap: 12px;
+      font-size: 14px; gap: 12px;
     }
     .spec-row:last-child { border-bottom: none; }
     .spec-label { color: var(--text-muted); flex-shrink: 0; }
     .spec-val { font-family: monospace; color: #E2E8F0; word-break: break-all; text-align: right; }
-    .disclaimer {
-      font-size: 12.5px; color: #FBBF24; background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.25); padding: 12px 14px;
-      border-radius: 10px; margin-bottom: 22px; line-height: 1.5;
+    .notice {
+      font-size: 13px; line-height: 1.6; color: var(--text-muted);
+      border: 1px dashed var(--border-glass); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 24px;
     }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
-      flex: 1; text-align: center; padding: 12px 20px; border-radius: 10px;
+      flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px;
       font-weight: 600; font-size: 14px; text-decoration: none; transition: 0.2s;
     }
     .btn-primary { background: var(--pi-gold); color: #111; }
@@ -79,31 +104,58 @@
       background: rgba(255, 255, 255, 0.03);
     }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn:focus-visible { outline: 2px solid var(--pi-gold); outline-offset: 2px; }
+    @media (max-width: 560px) {
+      .container { padding: 24px 20px; }
+      .pillars { grid-template-columns: 1fr; }
+      .spec-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .spec-val { text-align: left; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <div class="header">
-      <img
-        src="https://raw.githubusercontent.com/data2518/-TH-Community-Token-/d78222efcaa4745aa26bd042c83fb65d54be90ed/logo.jpg"
-        alt="TECDPNA Logo"
-        class="logo"
-      />
+      <div class="logo" aria-hidden="true">TH</div>
       <div>
-        <span class="badge">Pi Testnet Community Asset</span>
-        <h1>เหรียญชุมชน TECDPNA</h1>
-        <div class="org-sub">สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย</div>
+        <span class="badge">Pi Testnet Verified Asset</span>
+        <h1>TH Community Token</h1>
+        <p class="org">สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย</p>
       </div>
     </div>
 
     <p class="desc">
-      เหรียญสำหรับชุมชนในเครือข่ายสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย ใช้ทดลองแลกเปลี่ยนสินค้าและบริการ เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และสนับสนุนกิจกรรมการเรียนรู้ในระบบนิเวศ Pi Network ในระดับหมู่บ้าน ตำบล อำเภอ และจังหวัด
+      เหรียญทดสอบบน Pi Testnet ของสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรไม่แสวงหากำไรที่ส่งเสริมการเรียนรู้ พัฒนาเครือข่าย และสนับสนุนการใช้เทคโนโลยี Pi Network เพื่อยกระดับเศรษฐกิจชุมชนไทย
+      เหรียญนี้ใช้ทดลองแลกเปลี่ยนสินค้าและบริการในชุมชน เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และทดสอบธุรกรรมบนบล็อกเชน
     </p>
 
+    <p class="statement">
+      มุ่งเป็นกลไกสำคัญในการเชื่อมโยงประชาชนเข้าสู่ระบบเศรษฐกิจดิจิทัล ผ่านการพัฒนาองค์ความรู้ เครือข่าย และการใช้งานจริง เพื่อสร้างความเข้มแข็งทางเศรษฐกิจอย่างยั่งยืน
+    </p>
+
+    <h2>ภารกิจหลัก 4 ด้าน</h2>
+    <div class="pillars">
+      <div class="pillar"><strong>ด้านการศึกษา</strong><span>จัดอบรมและสร้างความเข้าใจเรื่อง Pi Network และเทคโนโลยี Web3</span></div>
+      <div class="pillar"><strong>ด้านเครือข่าย</strong><span>สร้างและพัฒนาเครือข่ายผู้ใช้ Pi ในทุกภูมิภาคของไทย</span></div>
+      <div class="pillar"><strong>ด้านเศรษฐกิจ</strong><span>ส่งเสริมการใช้ Pi แลกเปลี่ยนสินค้าและบริการ</span></div>
+      <div class="pillar"><strong>ด้านการสนับสนุน</strong><span>ช่วยสมาชิกเรื่อง KYC การใช้งาน และการแก้ปัญหา</span></div>
+    </div>
+
+    <h2>วัตถุประสงค์ของสมาคม</h2>
+    <ul class="goals">
+      <li>พัฒนาบุคลากรให้เป็นวิทยากรจิตอาสา ประจำหมู่บ้าน ตำบล อำเภอ และจังหวัด พร้อมศูนย์เรียนรู้ที่ช่วยเหลือโดยไม่คิดค่าใช้จ่าย</li>
+      <li>ส่งเสริมการผลิตสินค้าเกษตรไร้สารเคมี และแลกเปลี่ยนกันด้วยสินทรัพย์ดิจิทัล (Pi) ในชุมชน</li>
+      <li>สนับสนุนพื้นที่ปลูกต้นไม้ สวนป่า และสวนสาธารณะ เพื่อผลิตคาร์บอนเครดิตและลดภาวะโลกร้อน</li>
+      <li>เป็นองค์กรต้นแบบด้านความสามัคคี ความถูกต้องเป็นธรรม และต่อต้านการทุจริตทุกรูปแบบ</li>
+      <li>ขยายความร่วมมือกับองค์กรและหน่วยงานทั้งในและนอกประเทศ ในกิจการสาธารณะประโยชน์</li>
+    </ul>
+    <p class="desc" style="margin-top: 8px; font-size: 13px;">สมาคมนี้ไม่ดำเนินกิจกรรมเกี่ยวกับการเมืองใด ๆ</p>
+
+    <h2>ข้อมูลเหรียญ</h2>
     <div class="spec-box">
       <div class="spec-row">
         <span class="spec-label">Asset Code</span>
-        <span class="spec-val">TECDPNA</span>
+        <span class="spec-val">TH</span>
       </div>
       <div class="spec-row">
         <span class="spec-label">Network</span>
@@ -111,11 +163,7 @@
       </div>
       <div class="spec-row">
         <span class="spec-label">Issuer Public Key</span>
-        <span class="spec-val">GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-label">Home Domain</span>
-        <span class="spec-val">mainsthaicommunity.vercel.app</span>
+        <span class="spec-val">GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span>
       </div>
       <div class="spec-row">
         <span class="spec-label">TOML Verification</span>
@@ -123,14 +171,14 @@
       </div>
     </div>
 
-    <div class="disclaimer">
-      * หมายเหตุ: เหรียญทดสอบสำหรับใช้งานในระบบนิเวศ Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน
-    </div>
+    <p class="notice">
+      เหรียญนี้ใช้ทดสอบบน Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน
+    </p>
 
     <div class="actions">
-      <a href="/.well-known/pi.toml" target="_blank" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
-      <a href="https://blockexplorer.minepi.com/testnet/accounts/GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS" target="_blank" class="btn btn-outline">ดูข้อมูลบน Pi Testnet Explorer</a>
+      <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
+      <a href="https://minepi.com" target="_blank" rel="noopener" class="btn btn-outline">Pi Network Official</a>
     </div>
-  </div>
+  </main>
 </body>
 </html>
