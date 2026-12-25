@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TECDPNA Token | สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย</title>
-  <meta name="description" content="เหรียญ TECDPNA ทดสอบบน Pi Testnet ของสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรไม่แสวงหากำไร ส่งเสริมการเรียนรู้ เครือข่าย และการใช้ Pi ในเศรษฐกิจชุมชน" />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>TECDPNA Token | สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.)</title>
+  <meta name="description" content="โทเค็น TECDPNA สำหรับการทดสอบบนเครือข่าย Pi Testnet ของสมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.) ส่งเสริมองค์ความรู้ เครือข่ายจิตอาสา และเศรษฐกิจชุมชนอย่างยั่งยืน" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #0f0a1e;
@@ -14,145 +14,406 @@
       --pi-purple: #593B8B;
       --pi-gold: #F5B041;
       --text-main: #F8FAFC;
+      --text-soft: #CBD5E1;
       --text-muted: #94A3B8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', sans-serif;
+    }
+
     body {
-      background: radial-gradient(circle at top right, #231442, var(--bg-dark) 60%);
+      background: radial-gradient(circle at top right, #231442, var(--bg-dark) 62%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 24px;
+      padding: 28px 20px;
     }
+
     .container {
-      max-width: 720px;
+      max-width: 740px;
       width: 100%;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-glass);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 36px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .header { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
     .logo {
-      width: 72px; height: 72px; border-radius: 16px;
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
       background: linear-gradient(135deg, var(--pi-purple), var(--pi-gold));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; font-weight: 700; color: #fff; flex-shrink: 0; overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      box-shadow: 0 8px 20px rgba(89, 59, 139, 0.35);
     }
-    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 99px;
-      font-size: 12px; font-weight: 600;
-      background: rgba(245, 176, 65, 0.15); color: var(--pi-gold);
-      border: 1px solid rgba(245, 176, 65, 0.4); margin-bottom: 6px;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(245, 176, 65, 0.15);
+      color: var(--pi-gold);
+      border: 1px solid rgba(245, 176, 65, 0.4);
+      margin-bottom: 6px;
     }
-    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
-    .org { color: var(--text-muted); font-size: 14px; margin-top: 2px; }
-    h2 { font-size: 16px; font-weight: 600; color: var(--pi-gold); margin: 28px 0 12px; }
-    .desc { color: var(--text-muted); line-height: 1.7; font-size: 15px; }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+
+    .org {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .org-en {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--pi-gold);
+      margin: 28px 0 12px;
+    }
+
+    .desc {
+      color: var(--text-soft);
+      line-height: 1.8;
+      font-size: 14.5px;
+      font-weight: 300;
+    }
+
     .statement {
-      margin-top: 24px; padding: 16px 18px; border-left: 3px solid var(--pi-gold);
-      background: rgba(245, 176, 65, 0.06); border-radius: 0 12px 12px 0;
-      font-size: 14px; line-height: 1.7; color: #E2E8F0;
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--pi-gold);
+      background: rgba(245, 176, 65, 0.07);
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #F1F5F9;
     }
-    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
     .pillar {
-      background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-glass);
-      border-radius: 12px; padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 15px 16px;
+      transition: border-color 0.2s ease;
     }
-    .pillar strong { display: block; font-size: 14px; margin-bottom: 4px; }
-    .pillar span { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-    ul.goals { list-style: none; }
+
+    .pillar:hover {
+      border-color: rgba(245, 176, 65, 0.35);
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFF;
+      margin-bottom: 5px;
+    }
+
+    .pillar span {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    ul.goals {
+      list-style: none;
+    }
+
     ul.goals li {
-      position: relative; padding: 8px 0 8px 22px; font-size: 14px; line-height: 1.6;
-      color: #CBD5E1; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      padding: 9px 0 9px 22px;
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 300;
+      color: var(--text-soft);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    ul.goals li:last-child { border-bottom: none; }
+
+    ul.goals li:last-child {
+      border-bottom: none;
+    }
+
     ul.goals li::before {
-      content: ""; position: absolute; left: 2px; top: 17px;
-      width: 8px; height: 8px; border-radius: 50%; background: var(--pi-gold);
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 18px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pi-gold);
     }
+
+    .non-political {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
     .spec-box {
-      background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass);
-      border-radius: 12px; padding: 18px; margin-bottom: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
+
     .spec-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 14px; gap: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      gap: 12px;
     }
-    .spec-row:last-child { border-bottom: none; }
-    .spec-label { color: var(--text-muted); flex-shrink: 0; }
-    .spec-val { font-family: monospace; color: #E2E8F0; word-break: break-all; text-align: right; }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .spec-val-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .spec-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #E2E8F0;
+      word-break: break-all;
+      text-align: right;
+    }
+
+    .copy-btn {
+      background: rgba(245, 176, 65, 0.14);
+      color: var(--pi-gold);
+      border: 1px solid rgba(245, 176, 65, 0.35);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(245, 176, 65, 0.25);
+    }
+
     .notice {
-      font-size: 13px; line-height: 1.6; color: var(--text-muted);
-      border: 1px dashed var(--border-glass); border-radius: 10px;
-      padding: 12px 14px; margin-bottom: 24px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      border: 1px dashed rgba(245, 176, 65, 0.35);
+      background: rgba(245, 176, 65, 0.04);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
     }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px;
-      font-weight: 600; font-size: 14px; text-decoration: none; transition: 0.2s;
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
-    .btn-primary { background: var(--pi-gold); color: #111; }
-    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-primary {
+      background: var(--pi-gold);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
     .btn-outline {
-      border: 1px solid var(--border-glass); color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
       background: rgba(255, 255, 255, 0.03);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-    .btn:focus-visible { outline: 2px solid var(--pi-gold); outline-offset: 2px; }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible,
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--pi-gold);
+      outline-offset: 2px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     @media (max-width: 560px) {
-      .container { padding: 24px 20px; }
-      .pillars { grid-template-columns: 1fr; }
-      .spec-row { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .spec-val { text-align: left; }
+      .container {
+        padding: 24px 18px;
+      }
+      .header {
+        align-items: flex-start;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+      .spec-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .spec-val-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .spec-val {
+        text-align: left;
+      }
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <div class="header">
-      <div class="logo"><img src="/logo.jpg" alt="โลโก้สมาคม" onerror="this.parentNode.textContent='TP'"></div>
+    <header class="header">
+      <div class="logo">
+        <img src="/logo.jpg" alt="ตราสัญลักษณ์สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย" onerror="this.parentNode.textContent='TP'">
+      </div>
       <div>
         <span class="badge">Pi Testnet Asset</span>
         <h1>TECDPNA Token</h1>
-        <p class="org">สมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย</p>
+        <p class="org">สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.)</p>
+        <p class="org-en">Thai Economic Community Development Pi Network Association</p>
       </div>
-    </div>
+    </header>
 
     <p class="desc">
-      เหรียญ TECDPNA ทดสอบบน Pi Testnet ของสมาคมเครือข่าย PI เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรไม่แสวงหากำไรที่ส่งเสริมการเรียนรู้ พัฒนาเครือข่าย และสนับสนุนการใช้เทคโนโลยี Pi Network เพื่อยกระดับเศรษฐกิจชุมชนไทย
-      เหรียญนี้ใช้ทดลองแลกเปลี่ยนสินค้าและบริการในชุมชน เช่น ผลผลิตเกษตรไร้สารเคมีของสมาชิก และทดสอบธุรกรรมบนบล็อกเชน
+      โทเค็น <strong>TECDPNA</strong> จัดทำขึ้นเพื่อการทดสอบบนเครือข่าย <strong>Pi Testnet</strong> โดยสมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรส่งเสริมการประกอบอาชีพที่ไม่มุ่งหากำไรสูงสุด ซึ่งดำเนินงานในรูปแบบเครือข่ายครอบคลุมตั้งแต่ระดับครัวเรือน หมู่บ้าน ตำบล อำเภอ จังหวัด และทุกภูมิภาคทั่วประเทศ ใช้เป็นต้นแบบในการทดสอบธุรกรรมบนบล็อกเชนและการจำลองระบบแลกเปลี่ยนสินค้าเกษตรไร้สารเคมี ตลอดจนบริการภายในชุมชนของสมาชิก
     </p>
 
     <p class="statement">
-      มุ่งเป็นกลไกสำคัญในการเชื่อมโยงประชาชนเข้าสู่ระบบเศรษฐกิจดิจิทัล ผ่านการพัฒนาองค์ความรู้ เครือข่าย และการใช้งานจริง เพื่อสร้างความเข้มแข็งทางเศรษฐกิจอย่างยั่งยืน
+      มุ่งมั่นเป็นกลไกสำคัญในการเชื่อมโยงประชาชนสู่ระบบเศรษฐกิจดิจิทัล ผ่านการเสริมสร้างองค์ความรู้ เครือข่ายจิตอาสา และการใช้งานจริง เพื่อยกระดับความเข้มแข็งทางเศรษฐกิจของชุมชนไทยอย่างยั่งยืน
     </p>
 
-    <h2>ภารกิจหลัก 4 ด้าน</h2>
+    <h2>ภารกิจหลัก ๔ ด้าน</h2>
     <div class="pillars">
-      <div class="pillar"><strong>ด้านการศึกษา</strong><span>จัดอบรมและสร้างความเข้าใจเรื่อง Pi Network และเทคโนโลยี Web3</span></div>
-      <div class="pillar"><strong>ด้านเครือข่าย</strong><span>สร้างและพัฒนาเครือข่ายผู้ใช้ Pi ในทุกภูมิภาคของไทย</span></div>
-      <div class="pillar"><strong>ด้านเศรษฐกิจ</strong><span>ส่งเสริมการใช้ Pi แลกเปลี่ยนสินค้าและบริการ</span></div>
-      <div class="pillar"><strong>ด้านการสนับสนุน</strong><span>ช่วยสมาชิกเรื่อง KYC การใช้งาน และการแก้ปัญหา</span></div>
+      <div class="pillar">
+        <strong>ด้านองค์ความรู้และจิตอาสา</strong>
+        <span>พัฒนาวิทยากรจิตอาสาและศูนย์เรียนรู้ เพื่อให้คำแนะนำเรื่อง Pi Network และสินทรัพย์ดิจิทัลแก่ทุกครัวเรือนโดยไม่คิดค่าใช้จ่าย</span>
+      </div>
+      <div class="pillar">
+        <strong>ด้านเครือข่ายชุมชนทั่วไทย</strong>
+        <span>เชื่อมโยงและพัฒนาเครือข่ายสมาชิกตั้งแต่ระดับครัวเรือน หมู่บ้าน ตำบล อำเภอ จังหวัด จนถึงระดับภาคอย่างเป็นระบบ</span>
+      </div>
+      <div class="pillar">
+        <strong>ด้านเศรษฐกิจและระบบนิเวศชุมชน</strong>
+        <span>ส่งเสริมการผลิตและแลกเปลี่ยนสินค้าเกษตรไร้สารเคมี รวมถึงบริการในชุมชนด้วยสินทรัพย์ดิจิทัล (Pi)</span>
+      </div>
+      <div class="pillar">
+        <strong>ด้านการดูแลและสนับสนุนสมาชิก</strong>
+        <span>ให้คำปรึกษาเรื่องการยืนยันตัวตน (KYC) ความปลอดภัยของกระเป๋า และการประยุกต์ใช้งานจริงในชีวิตประจำวัน</span>
+      </div>
     </div>
 
     <h2>วัตถุประสงค์ของสมาคม</h2>
     <ul class="goals">
-      <li>พัฒนาบุคลากรให้เป็นวิทยากรจิตอาสา ประจำหมู่บ้าน ตำบล อำเภอ และจังหวัด พร้อมศูนย์เรียนรู้ที่ช่วยเหลือโดยไม่คิดค่าใช้จ่าย</li>
-      <li>ส่งเสริมการผลิตสินค้าเกษตรไร้สารเคมี และแลกเปลี่ยนกันด้วยสินทรัพย์ดิจิทัล (Pi) ในชุมชน</li>
-      <li>สนับสนุนพื้นที่ปลูกต้นไม้ สวนป่า และสวนสาธารณะ เพื่อผลิตคาร์บอนเครดิตและลดภาวะโลกร้อน</li>
-      <li>เป็นองค์กรต้นแบบด้านความสามัคคี ความถูกต้องเป็นธรรม และต่อต้านการทุจริตทุกรูปแบบ</li>
-      <li>ขยายความร่วมมือกับองค์กรและหน่วยงานทั้งในและนอกประเทศ ในกิจการสาธารณะประโยชน์</li>
+      <li>เป็นศูนย์รวมในการพัฒนาบุคลากรผู้ทรงภูมิรู้สู่การเป็นวิทยากรจิตอาสาประจำหมู่บ้าน ตำบล อำเภอ และจังหวัดทั่วประเทศ พร้อมศูนย์เรียนรู้ที่คอยช่วยเหลือและแนะนำให้ทุกครัวเรือนเข้าถึงสินทรัพย์ดิจิทัล (Pi) ไว้ใช้จ่ายในชีวิตประจำวันโดยไม่คิดค่าใช้จ่าย</li>
+      <li>ส่งเสริมและสนับสนุนให้ทุกชุมชนเป็นศูนย์ผลิตสินค้าทางการเกษตรไร้สารเคมี พร้อมคลังจัดเก็บและสถานที่จัดจำหน่าย โดยสมาชิกเป็นทั้งผู้ผลิตและผู้แลกเปลี่ยนด้วยสินทรัพย์ดิจิทัล (Pi) เพื่อสร้างระบบนิเวศชุมชนที่เข้มแข็งและยั่งยืน</li>
+      <li>ส่งเสริมพื้นที่ส่วนกลางสำหรับปลูกต้นไม้ สวนป่า สวนหย่อม และสวนสาธารณะอย่างเหมาะสม เพื่อต่อยอดสู่การผลิตคาร์บอนเครดิต ฟื้นฟูระบบนิเวศ และร่วมลดภาวะโลกร้อน</li>
+      <li>เป็นองค์กรต้นแบบในการปลูกฝังความรักความสามัคคี ยึดมั่นในความถูกต้องเป็นธรรม และต่อต้านการทุจริตทุกรูปแบบ</li>
+      <li>สร้างเครือข่ายและขยายความร่วมมือกับองค์กรและหน่วยงานทั้งภายในและภายนอกประเทศ เพื่อดำเนินกิจการอันเป็นสาธารณประโยชน์</li>
     </ul>
-    <p class="desc" style="margin-top: 8px; font-size: 13px;">สมาคมนี้ไม่ดำเนินกิจกรรมเกี่ยวกับการเมืองใด ๆ</p>
+    <p class="non-political">หมายเหตุ: สมาคมฯ ไม่ดำเนินกิจกรรมที่เกี่ยวข้องกับการเมืองใด ๆ ทั้งสิ้น</p>
 
-    <h2>ข้อมูลเหรียญ</h2>
+    <h2>ข้อมูลทางเทคนิคของโทเค็น</h2>
     <div class="spec-box">
       <div class="spec-row">
         <span class="spec-label">Asset Code</span>
@@ -164,7 +425,10 @@
       </div>
       <div class="spec-row">
         <span class="spec-label">Issuer Public Key</span>
-        <span class="spec-val">GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS</span>
+        <div class="spec-val-wrap">
+          <span class="spec-val" id="issuer-key">GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS</span>
+          <button type="button" class="copy-btn" id="copy-issuer" aria-label="คัดลอก Issuer Public Key">คัดลอก</button>
+        </div>
       </div>
       <div class="spec-row">
         <span class="spec-label">TOML Verification</span>
@@ -173,27 +437,44 @@
     </div>
 
     <p class="notice">
-      เหรียญนี้ใช้ทดสอบบน Pi Testnet เท่านั้น ไม่มีมูลค่าทางการเงิน และไม่ใช่การชักชวนลงทุน
+      <strong>คำชี้แจงสำคัญ:</strong>  โทเค็น TECDPNA ใช้สำหรับทดสอบระบบบน Pi Testnet เท่านั้น (ยังไม่เปิดซื้อขายหรือเก็งกำไรอย่างเป็นทางการ)
     </p>
 
     <div class="actions">
       <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
-      <a href="https://minepi.com" target="_blank" rel="noopener" class="btn btn-outline">Pi Network Official</a>
+      <a href="https://minepi.com" target="_blank" rel="noopener" class="btn btn-outline">เว็บไซต์ทางการ Pi Network</a>
     </div>
+
+    <footer class="footer">
+      <div><strong>สำนักงานใหญ่:</strong> เลขที่ ๓๔/๑๐ หมู่ที่ ๕ ตำบลสามชุก อำเภอสามชุก จังหวัดสุพรรณบุรี ๗๒๑๓๐</div>
+      <div>โทรศัพท์: ๐๖๓-๑๙๐-๖๔๗๘</div>
+    </footer>
   </main>
+
   <script>
     (function () {
-      var el = document.getElementById("toml-status");
+      var tomlEl = document.getElementById("toml-status");
       fetch("/.well-known/pi.toml", { cache: "no-store" })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
-          el.style.color = "#4ADE80";
-          el.textContent = "/.well-known/pi.toml (พร้อมใช้งาน)";
+          tomlEl.style.color = "#4ADE80";
+          tomlEl.textContent = "/.well-known/pi.toml (พร้อมใช้งาน)";
         })
         .catch(function () {
-          el.style.color = "#F87171";
-          el.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้)";
+          tomlEl.style.color = "#F87171";
+          tomlEl.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้)";
         });
+
+      var copyBtn = document.getElementById("copy-issuer");
+      var issuerKey = document.getElementById("issuer-key").textContent.trim();
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(issuerKey).then(function () {
+            copyBtn.textContent = "คัดลอกแล้ว";
+            setTimeout(function () { copyBtn.textContent = "คัดลอก"; }, 2000);
+          });
+        }
+      });
     })();
   </script>
 </body>
