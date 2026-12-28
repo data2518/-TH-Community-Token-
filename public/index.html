@@ -8,74 +8,252 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f0a1e;
-      --card-bg: rgba(255, 255, 255, 0.04);
+      --bg-dark: #0b0618;
+      --bg-mid: #1a0f33;
+      --card-bg: rgba(255, 255, 255, 0.045);
       --border-glass: rgba(255, 255, 255, 0.12);
       --pi-purple: #593B8B;
+      --pi-purple-glow: #8B5CF6;
       --pi-gold: #F5B041;
+      --pi-gold-bright: #FFE89A;
+      --pi-gold-deep: #B9770E;
       --text-main: #F8FAFC;
       --text-soft: #CBD5E1;
       --text-muted: #94A3B8;
+      --ok-green: #4ADE80;
+      --err-red: #F87171;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Prompt', sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, #231442, var(--bg-dark) 62%);
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(245, 176, 65, 0.12), transparent 36%),
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.22), transparent 42%),
+        radial-gradient(circle at top right, #261547, var(--bg-dark) 62%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 28px 20px;
+      padding: 28px 18px 40px;
+    }
+
+    button, input {
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
     }
 
     .container {
-      max-width: 740px;
+      max-width: 760px;
       width: 100%;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-glass);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 36px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
+    /* ===== HERO HEADER & GLOWING COIN STAGE ===== */
     .header {
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 24px;
+      gap: 28px;
+      margin-bottom: 26px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 18% 50%, rgba(245, 176, 65, 0.13), rgba(89, 59, 139, 0.22) 45%, rgba(11, 6, 24, 0.65) 100%);
+      border: 1px solid rgba(245, 176, 65, 0.26);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 232, 154, 0.16);
+      position: relative;
+      overflow: hidden;
     }
 
-    .logo {
-      width: 76px;
-      height: 76px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--pi-purple), var(--pi-gold));
+    .coin-stage {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      overflow: hidden;
-      border: 1px solid rgba(245, 176, 65, 0.45);
-      box-shadow: 0 8px 20px rgba(89, 59, 139, 0.35);
     }
 
-    .logo img {
+    /* รัศมีเรืองแสงนุ่มด้านหลังเหรียญ */
+    .coin-halo {
+      position: absolute;
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 232, 154, 0.62) 0%,
+        rgba(245, 176, 65, 0.34) 38%,
+        rgba(139, 92, 246, 0.22) 64%,
+        rgba(139, 92, 246, 0) 78%
+      );
+      filter: blur(12px);
+      animation: haloPulse 3.6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* วงแหวนแสงสีทอง-ม่วงหมุนรอบเหรียญ */
+    .coin-orbit {
+      position: absolute;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(
+        from 0deg,
+        #fff5c7,
+        #f5b041,
+        #9b6dff,
+        #4c1d95,
+        #f5b041,
+        #fff5c7
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      box-shadow: 0 0 22px rgba(245, 176, 65, 0.45);
+      animation: orbitSpin 8s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* กรอบเหรียญทรงกลมตัดพื้นหลังขาวและสร้างมิติขอบโลหะ */
+    .coin-frame {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 26%, #45247a 0%, #170b2e 65%, #070312 100%);
+      border: 2.5px solid rgba(255, 232, 154, 0.92);
+      box-shadow:
+        0 0 0 3px rgba(185, 119, 14, 0.30),
+        0 0 26px rgba(245, 176, 65, 0.56),
+        0 14px 28px rgba(0, 0, 0, 0.65),
+        inset 0 0 18px rgba(255, 232, 154, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: coinFloat 4.4s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: 2;
+    }
+
+    /* ลำแสงแวววาววิ่งพาดหน้าเหรียญ */
+    .coin-frame::after {
+      content: "";
+      position: absolute;
+      top: -25%;
+      left: -135%;
+      width: 58%;
+      height: 150%;
+      background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 245, 200, 0.50) 46%,
+        rgba(255, 255, 255, 0.88) 52%,
+        rgba(255, 245, 200, 0.20) 62%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-22deg);
+      mix-blend-mode: screen;
+      animation: shineSweep 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .coin-frame:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 0 4px rgba(255, 232, 154, 0.42),
+        0 0 38px rgba(245, 176, 65, 0.85),
+        0 16px 34px rgba(0, 0, 0, 0.72),
+        inset 0 0 22px rgba(255, 232, 154, 0.45);
+    }
+
+    /* หากรูป /logo.jpg ยังมีขอบขาวบาง ๆ โผล่รอบวง ให้ปรับ transform: scale(1.04) เป็น scale(1.12) */
+    .coin-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 50%;
       display: block;
+      transform: scale(1.04);
+      filter: contrast(1.12) saturate(1.20) brightness(1.05);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .coin-frame:hover .coin-img {
+      filter: contrast(1.18) saturate(1.28) brightness(1.10);
+    }
+
+    /* ตราสัญลักษณ์สำรองหากหาไฟล์รูปไม่พบ */
+    .coin-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: radial-gradient(circle at 32% 28%, #fff1a8 0%, #f5b041 42%, #9a600a 82%, #472804 100%);
+      color: #241046;
+      text-align: center;
+    }
+
+    .coin-fallback.show {
+      display: flex;
+    }
+
+    .coin-fallback strong {
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .coin-fallback span {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #2d1258;
+    }
+
+    /* ประกายแสงดาว 4 แฉกรอบเหรียญ */
+    .sparkle {
+      position: absolute;
+      background: radial-gradient(circle, #ffffff 0%, #ffe89a 55%, rgba(245, 176, 65, 0) 100%);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      pointer-events: none;
+      z-index: 4;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .sparkle.s1 { top: 8px; right: 12px; width: 15px; height: 15px; animation-delay: 0s; }
+    .sparkle.s2 { top: 34px; left: 4px; width: 11px; height: 11px; animation-delay: 0.9s; }
+    .sparkle.s3 { bottom: 14px; right: 8px; width: 12px; height: 12px; animation-delay: 1.6s; }
+    .sparkle.s4 { bottom: 24px; left: 16px; width: 10px; height: 10px; animation-delay: 2.2s; }
+
+    .hero-text {
+      min-width: 0;
     }
 
     .badge {
@@ -84,398 +262,31 @@
       border-radius: 99px;
       font-size: 12px;
       font-weight: 600;
-      background: rgba(245, 176, 65, 0.15);
-      color: var(--pi-gold);
-      border: 1px solid rgba(245, 176, 65, 0.4);
-      margin-bottom: 6px;
+      background: rgba(245, 176, 65, 0.16);
+      color: var(--pi-gold-bright);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 700;
       letter-spacing: -0.3px;
-      line-height: 1.25;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #fff6cf 0%, #f5b041 55%, #f8fafc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .org {
-      color: var(--text-soft);
-      font-size: 14px;
-      margin-top: 3px;
+      color: var(--text-main);
+      font-size: 14.5px;
+      margin-top: 5px;
+      line-height: 1.5;
     }
 
     .org-en {
       color: var(--text-muted);
-      font-size: 12px;
-      margin-top: 2px;
-    }
-
-    h2 {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--pi-gold);
-      margin: 28px 0 12px;
-    }
-
-    .desc {
-      color: var(--text-soft);
-      line-height: 1.8;
-      font-size: 14.5px;
-      font-weight: 300;
-    }
-
-    .statement {
-      margin-top: 22px;
-      padding: 16px 20px;
-      border-left: 3px solid var(--pi-gold);
-      background: rgba(245, 176, 65, 0.07);
-      border-radius: 0 12px 12px 0;
-      font-size: 14px;
-      line-height: 1.75;
-      color: #F1F5F9;
-    }
-
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .pillar {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border-glass);
-      border-radius: 12px;
-      padding: 15px 16px;
-      transition: border-color 0.2s ease;
-    }
-
-    .pillar:hover {
-      border-color: rgba(245, 176, 65, 0.35);
-    }
-
-    .pillar strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: #FFF;
-      margin-bottom: 5px;
-    }
-
-    .pillar span {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.65;
-      font-weight: 300;
-    }
-
-    ul.goals {
-      list-style: none;
-    }
-
-    ul.goals li {
-      position: relative;
-      padding: 9px 0 9px 22px;
-      font-size: 14px;
-      line-height: 1.7;
-      font-weight: 300;
-      color: var(--text-soft);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    ul.goals li:last-child {
-      border-bottom: none;
-    }
-
-    ul.goals li::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: 18px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--pi-gold);
-    }
-
-    .non-political {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .spec-box {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border-glass);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 14px;
-      gap: 12px;
-    }
-
-    .spec-row:last-child {
-      border-bottom: none;
-    }
-
-    .spec-label {
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .spec-val-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .spec-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      color: #E2E8F0;
-      word-break: break-all;
-      text-align: right;
-    }
-
-    .copy-btn {
-      background: rgba(245, 176, 65, 0.14);
-      color: var(--pi-gold);
-      border: 1px solid rgba(245, 176, 65, 0.35);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: rgba(245, 176, 65, 0.25);
-    }
-
-    .notice {
-      font-size: 13px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      border: 1px dashed rgba(245, 176, 65, 0.35);
-      background: rgba(245, 176, 65, 0.04);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 24px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      flex: 1;
-      min-width: 180px;
-      text-align: center;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--pi-gold);
-      color: #111;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border-glass);
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.08);
-      transform: translateY(-1px);
-    }
-
-    .btn:focus-visible,
-    .copy-btn:focus-visible {
-      outline: 2px solid var(--pi-gold);
-      outline-offset: 2px;
-    }
-
-    .footer {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 12.5px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    @media (max-width: 560px) {
-      .container {
-        padding: 24px 18px;
-      }
-      .header {
-        align-items: flex-start;
-      }
-      .logo {
-        width: 64px;
-        height: 64px;
-      }
-      h1 {
-        font-size: 22px;
-      }
-      .pillars {
-        grid-template-columns: 1fr;
-      }
-      .spec-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
-      .spec-val-wrap {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .spec-val {
-        text-align: left;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <header class="header">
-      <div class="logo">
-        <img src="/logo.jpg" alt="ตราสัญลักษณ์สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย" onerror="this.parentNode.textContent='TP'">
-      </div>
-      <div>
-        <span class="badge">Pi Testnet Asset</span>
-        <h1>TECDPNA Token</h1>
-        <p class="org">สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.)</p>
-        <p class="org-en">Thai Economic Community Development Pi Network Association</p>
-      </div>
-    </header>
-
-    <p class="desc">
-      โทเค็น <strong>TECDPNA</strong> จัดทำขึ้นเพื่อการทดสอบบนเครือข่าย <strong>Pi Testnet</strong> โดยสมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรส่งเสริมการประกอบอาชีพที่ไม่มุ่งหากำไรสูงสุด ซึ่งดำเนินงานในรูปแบบเครือข่ายครอบคลุมตั้งแต่ระดับครัวเรือน หมู่บ้าน ตำบล อำเภอ จังหวัด และทุกภูมิภาคทั่วประเทศ ใช้เป็นต้นแบบในการทดสอบธุรกรรมบนบล็อกเชนและการจำลองระบบแลกเปลี่ยนสินค้าเกษตรไร้สารเคมี ตลอดจนบริการภายในชุมชนของสมาชิก
-    </p>
-
-    <p class="statement">
-      มุ่งมั่นเป็นกลไกสำคัญในการเชื่อมโยงประชาชนสู่ระบบเศรษฐกิจดิจิทัล ผ่านการเสริมสร้างองค์ความรู้ เครือข่ายจิตอาสา และการใช้งานจริง เพื่อยกระดับความเข้มแข็งทางเศรษฐกิจของชุมชนไทยอย่างยั่งยืน
-    </p>
-
-    <h2>ภารกิจหลัก ๔ ด้าน</h2>
-    <div class="pillars">
-      <div class="pillar">
-        <strong>ด้านองค์ความรู้และจิตอาสา</strong>
-        <span>พัฒนาวิทยากรจิตอาสาและศูนย์เรียนรู้ เพื่อให้คำแนะนำเรื่อง Pi Network และสินทรัพย์ดิจิทัลแก่ทุกครัวเรือนโดยไม่คิดค่าใช้จ่าย</span>
-      </div>
-      <div class="pillar">
-        <strong>ด้านเครือข่ายชุมชนทั่วไทย</strong>
-        <span>เชื่อมโยงและพัฒนาเครือข่ายสมาชิกตั้งแต่ระดับครัวเรือน หมู่บ้าน ตำบล อำเภอ จังหวัด จนถึงระดับภาคอย่างเป็นระบบ</span>
-      </div>
-      <div class="pillar">
-        <strong>ด้านเศรษฐกิจและระบบนิเวศชุมชน</strong>
-        <span>ส่งเสริมการผลิตและแลกเปลี่ยนสินค้าเกษตรไร้สารเคมี รวมถึงบริการในชุมชนด้วยสินทรัพย์ดิจิทัล (Pi)</span>
-      </div>
-      <div class="pillar">
-        <strong>ด้านการดูแลและสนับสนุนสมาชิก</strong>
-        <span>ให้คำปรึกษาเรื่องการยืนยันตัวตน (KYC) ความปลอดภัยของกระเป๋า และการประยุกต์ใช้งานจริงในชีวิตประจำวัน</span>
-      </div>
-    </div>
-
-    <h2>วัตถุประสงค์ของสมาคม</h2>
-    <ul class="goals">
-      <li>เป็นศูนย์รวมในการพัฒนาบุคลากรผู้ทรงภูมิรู้สู่การเป็นวิทยากรจิตอาสาประจำหมู่บ้าน ตำบล อำเภอ และจังหวัดทั่วประเทศ พร้อมศูนย์เรียนรู้ที่คอยช่วยเหลือและแนะนำให้ทุกครัวเรือนเข้าถึงสินทรัพย์ดิจิทัล (Pi) ไว้ใช้จ่ายในชีวิตประจำวันโดยไม่คิดค่าใช้จ่าย</li>
-      <li>ส่งเสริมและสนับสนุนให้ทุกชุมชนเป็นศูนย์ผลิตสินค้าทางการเกษตรไร้สารเคมี พร้อมคลังจัดเก็บและสถานที่จัดจำหน่าย โดยสมาชิกเป็นทั้งผู้ผลิตและผู้แลกเปลี่ยนด้วยสินทรัพย์ดิจิทัล (Pi) เพื่อสร้างระบบนิเวศชุมชนที่เข้มแข็งและยั่งยืน</li>
-      <li>ส่งเสริมพื้นที่ส่วนกลางสำหรับปลูกต้นไม้ สวนป่า สวนหย่อม และสวนสาธารณะอย่างเหมาะสม เพื่อต่อยอดสู่การผลิตคาร์บอนเครดิต ฟื้นฟูระบบนิเวศ และร่วมลดภาวะโลกร้อน</li>
-      <li>เป็นองค์กรต้นแบบในการปลูกฝังความรักความสามัคคี ยึดมั่นในความถูกต้องเป็นธรรม และต่อต้านการทุจริตทุกรูปแบบ</li>
-      <li>สร้างเครือข่ายและขยายความร่วมมือกับองค์กรและหน่วยงานทั้งภายในและภายนอกประเทศ เพื่อดำเนินกิจการอันเป็นสาธารณประโยชน์</li>
-    </ul>
-    <p class="non-political">หมายเหตุ: สมาคมฯ ไม่ดำเนินกิจกรรมที่เกี่ยวข้องกับการเมืองใด ๆ ทั้งสิ้น</p>
-
-    <h2>ข้อมูลทางเทคนิคของโทเค็น</h2>
-    <div class="spec-box">
-      <div class="spec-row">
-        <span class="spec-label">Asset Code</span>
-        <span class="spec-val">TECDPNA</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-label">Network</span>
-        <span class="spec-val">Pi Testnet</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-label">Issuer Public Key</span>
-        <div class="spec-val-wrap">
-          <span class="spec-val" id="issuer-key">GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS</span>
-          <button type="button" class="copy-btn" id="copy-issuer" aria-label="คัดลอก Issuer Public Key">คัดลอก</button>
-        </div>
-      </div>
-      <div class="spec-row">
-        <span class="spec-label">TOML Verification</span>
-        <span class="spec-val" id="toml-status" style="color: #94A3B8;">/.well-known/pi.toml (กำลังตรวจสอบ...)</span>
-      </div>
-    </div>
-
-    <p class="notice">
-      <strong>คำชี้แจงสำคัญ:</strong>  โทเค็น TECDPNA ใช้สำหรับทดสอบระบบบน Pi Testnet เท่านั้น (ยังไม่เปิดซื้อขายหรือเก็งกำไรอย่างเป็นทางการ)
-    </p>
-
-    <div class="actions">
-      <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
-      <a href="https://minepi.com" target="_blank" rel="noopener" class="btn btn-outline">เว็บไซต์ทางการ Pi Network</a>
-    </div>
-
-    <footer class="footer">
-      <div><strong>สำนักงานใหญ่:</strong> เลขที่ ๓๔/๑๐ หมู่ที่ ๕ ตำบลสามชุก อำเภอสามชุก จังหวัดสุพรรณบุรี ๗๒๑๓๐</div>
-      <div>โทรศัพท์: ๐๖๓-๑๙๐-๖๔๗๘</div>
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      var tomlEl = document.getElementById("toml-status");
-      fetch("/.well-known/pi.toml", { cache: "no-store" })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          tomlEl.style.color = "#4ADE80";
-          tomlEl.textContent = "/.well-known/pi.toml (พร้อมใช้งาน)";
-        })
-        .catch(function () {
-          tomlEl.style.color = "#F87171";
-          tomlEl.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้)";
-        });
-
-      var copyBtn = document.getElementById("copy-issuer");
-      var issuerKey = document.getElementById("issuer-key").textContent.trim();
-      copyBtn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(issuerKey).then(function () {
-            copyBtn.textContent = "คัดลอกแล้ว";
-            setTimeout(function () { copyBtn.textContent = "คัดลอก"; }, 2000);
-          });
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+      margin-top: 2px;
