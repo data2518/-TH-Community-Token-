@@ -365,4 +365,392 @@
     .btn { flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.2s ease; }
     .btn-primary { background: linear-gradient(135deg, #f5b041, #ffcf6e); color: #151022; box-shadow: 0 8px 20px rgba(245, 176, 65, 0.22); }
     .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
-    .btn-
+    .btn-outline { border: 1px solid var(--border-glass); color: var(--text-main); background: rgba(255, 255, 255, 0.03); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+    .btn:focus-visible, .copy-btn:focus-visible, .wallet-btn:focus-visible { outline: 2px solid var(--pi-gold); outline-offset: 2px; }
+
+    .footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12.5px; line-height: 1.7; color: var(--text-muted); text-align: center; }
+
+    @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes haloPulse { 0%, 100% { transform: scale(0.95); opacity: 0.72; } 50% { transform: scale(1.06); opacity: 1; } }
+    @keyframes coinFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    @keyframes shineSweep { 0% { left: -135%; opacity: 0; } 18% { opacity: 0.92; } 44% { left: 165%; opacity: 0; } 100% { left: 165%; opacity: 0; } }
+    @keyframes twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.15; } 50% { transform: scale(1.15); opacity: 1; } }
+
+    @media (max-width: 580px) {
+      .container { padding: 22px 16px; border-radius: 20px; }
+      .header { flex-direction: column; text-align: center; gap: 16px; padding: 24px 16px; }
+      .coin-stage { width: 148px; height: 148px; }
+      .coin-halo { width: 146px; height: 146px; }
+      .coin-orbit { width: 132px; height: 132px; }
+      .coin-frame { width: 118px; height: 118px; }
+      h1 { font-size: 25px; }
+      .pillars, .asset-stats { grid-template-columns: 1fr; }
+      .spec-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .spec-val-wrap { width: 100%; justify-content: space-between; }
+      .spec-val { text-align: left; }
+      .token-item { flex-direction: column; align-items: flex-start; }
+      .token-balance { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .coin-halo, .coin-orbit, .coin-frame, .coin-frame::after, .sparkle { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="coin-stage">
+        <div class="coin-halo"></div>
+        <div class="coin-orbit"></div>
+        <div class="coin-frame">
+          <img id="coin-img" class="coin-img" src="/logo.jpg" alt="ตราสัญลักษณ์สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย" />
+          <div id="coin-fallback" class="coin-fallback" aria-label="ตราสัญลักษณ์ TECDPNA">
+            <strong>TP</strong>
+            <span>TECDPNA</span>
+          </div>
+        </div>
+        <span class="sparkle s1"></span>
+        <span class="sparkle s2"></span>
+        <span class="sparkle s3"></span>
+        <span class="sparkle s4"></span>
+      </div>
+      <div class="hero-text">
+        <span class="badge">Pi Testnet Asset</span>
+        <h1>TECDPNA Token</h1>
+        <p class="org">สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.)</p>
+        <p class="org-en">Thai Economic Community Development Pi Network Association</p>
+      </div>
+    </header>
+
+    <p class="desc">
+      โทเค็น <strong>TECDPNA</strong> จัดทำขึ้นเพื่อการทดสอบบนเครือข่าย <strong>Pi Testnet</strong> โดยสมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย องค์กรส่งเสริมการประกอบอาชีพที่ไม่มุ่งหากำไรสูงสุด ซึ่งดำเนินงานในรูปแบบเครือข่ายครอบคลุมตั้งแต่ระดับครัวเรือน หมู่บ้าน ตำบล อำเภอ จังหวัด และทุกภูมิภาคทั่วประเทศ ใช้เป็นต้นแบบในการทดสอบธุรกรรมบนบล็อกเชนและการจำลองระบบแลกเปลี่ยนสินค้าเกษตรไร้สารเคมี ตลอดจนบริการภายในชุมชนของสมาชิก
+    </p>
+
+    <p class="statement">
+      มุ่งมั่นเป็นกลไกสำคัญในการเชื่อมโยงประชาชนสู่ระบบเศรษฐกิจดิจิทัล ผ่านการเสริมสร้างองค์ความรู้ เครือข่ายจิตอาสา และการใช้งานจริง เพื่อยกระดับความเข้มแข็งทางเศรษฐกิจของชุมชนไทยอย่างยั่งยืน
+    </p>
+
+    <h2>ภารกิจหลัก ๔ ด้าน</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <strong>ด้านองค์ความรู้และจิตอาสา</strong>
+        <span>พัฒนาวิทยากรจิตอาสาและศูนย์เรียนรู้ เพื่อให้คำแนะนำเรื่อง Pi Network และสินทรัพย์ดิจิทัลแก่ทุกครัวเรือนโดยไม่คิดค่าใช้จ่าย</span>
+      </div>
+      <div class="pillar">
+        <strong>ด้านเครือข่ายชุมชนทั่วไทย</strong>
+        <span>เชื่อมโยงและพัฒนาเครือข่ายสมาชิกตั้งแต่ระดับครัวเรือน หมู่บ้าน ตำบล อำเภอ จังหวัด จนถึงระดับภาคอย่างเป็นระบบ</span>
+      </div>
+      <div class="pillar">
+        <strong>ด้านเศรษฐกิจและระบบนิเวศชุมชน</strong>
+        <span>ส่งเสริมการผลิตและแลกเปลี่ยนสินค้าเกษตรไร้สารเคมี รวมถึงบริการในชุมชนด้วยสินทรัพย์ดิจิทัล (Pi)</span>
+      </div>
+      <div class="pillar">
+        <strong>ด้านการดูแลและสนับสนุนสมาชิก</strong>
+        <span>ให้คำปรึกษาเรื่องการยืนยันตัวตน (KYC) ความปลอดภัยของกระเป๋า และการประยุกต์ใช้งานจริงในชีวิตประจำวัน</span>
+      </div>
+    </div>
+
+    <h2>วัตถุประสงค์ของสมาคม</h2>
+    <ul class="goals">
+      <li>เป็นศูนย์รวมในการพัฒนาบุคลากรผู้ทรงภูมิรู้สู่การเป็นวิทยากรจิตอาสาประจำหมู่บ้าน ตำบล อำเภอ และจังหวัดทั่วประเทศ พร้อมศูนย์เรียนรู้ที่คอยช่วยเหลือและแนะนำให้ทุกครัวเรือนเข้าถึงสินทรัพย์ดิจิทัล (Pi) ไว้ใช้จ่ายในชีวิตประจำวันโดยไม่คิดค่าใช้จ่าย</li>
+      <li>ส่งเสริมและสนับสนุนให้ทุกชุมชนเป็นศูนย์ผลิตสินค้าทางการเกษตรไร้สารเคมี พร้อมคลังจัดเก็บและสถานที่จัดจำหน่าย โดยสมาชิกเป็นทั้งผู้ผลิตและผู้แลกเปลี่ยนด้วยสินทรัพย์ดิจิทัล (Pi) เพื่อสร้างระบบนิเวศชุมชนที่เข้มแข็งและยั่งยืน</li>
+      <li>ส่งเสริมพื้นที่ส่วนกลางสำหรับปลูกต้นไม้ สวนป่า สวนหย่อม และสวนสาธารณะอย่างเหมาะสม เพื่อต่อยอดสู่การผลิตคาร์บอนเครดิต ฟื้นฟูระบบนิเวศ และร่วมลดภาวะโลกร้อน</li>
+      <li>เป็นองค์กรต้นแบบในการปลูกฝังความรักความสามัคคี ยึดมั่นในความถูกต้องเป็นธรรม และต่อต้านการทุจริตทุกรูปแบบ</li>
+      <li>สร้างเครือข่ายและขยายความร่วมมือกับองค์กรและหน่วยงานทั้งภายในและภายนอกประเทศ เพื่อดำเนินกิจการอันเป็นสาธารณประโยชน์</li>
+    </ul>
+    <p class="non-political">หมายเหตุ: สมาคมฯ ไม่ดำเนินกิจกรรมที่เกี่ยวข้องกับการเมืองใด ๆ ทั้งสิ้น</p>
+
+    <h2>ข้อมูลทางเทคนิคของโทเค็น</h2>
+    <div class="spec-box">
+      <div class="spec-row">
+        <span class="spec-label">Asset Code</span>
+        <span class="spec-val">TECDPNA</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Network</span>
+        <span class="spec-val">Pi Testnet</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Issuer Public Key</span>
+        <div class="spec-val-wrap">
+          <span class="spec-val" id="issuer-key">GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS</span>
+          <button type="button" class="copy-btn" id="copy-issuer" aria-label="คัดลอก Issuer Public Key">คัดลอก</button>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">TOML Verification</span>
+        <span class="spec-val" id="toml-status" style="color: #94A3B8;">/.well-known/pi.toml (กำลังตรวจสอบ...)</span>
+      </div>
+    </div>
+
+    <h2>ตรวจสอบโทเค็นในกระเป๋า Pi Testnet</h2>
+    <div class="wallet-panel">
+      <div class="asset-stats">
+        <div class="stat-card">
+          <div class="stat-label">ปริมาณเหรียญ TECDPNA บนเครือข่าย</div>
+          <div class="stat-value" id="stat-supply">กำลังโหลด...</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">จำนวนกระเป๋าที่เปิด Trustline</div>
+          <div class="stat-value" id="stat-holders">กำลังโหลด...</div>
+        </div>
+      </div>
+
+      <p class="wallet-help">
+        ดึงข้อมูลแบบอ่านอย่างเดียวจากเครือข่าย Pi Testnet (<code>api.testnet.minepi.com</code>) กรอก <strong>Public Key</strong> เท่านั้น (ขึ้นต้นด้วย <code>G</code> ยาว 56 ตัวอักษร) ห้ามกรอก Passphrase หรือ Secret Key เด็ดขาด
+      </p>
+
+      <div class="wallet-form">
+        <input type="text" id="wallet-input" class="wallet-input" placeholder="วาง Public Key กระเป๋า Pi Testnet (G...)" autocomplete="off" spellcheck="false" />
+        <button type="button" class="wallet-btn wallet-btn-check" id="check-wallet-btn">ตรวจยอดกระเป๋า</button>
+        <button type="button" class="wallet-btn wallet-btn-issuer" id="check-issuer-btn">ดูบัญชี Issuer</button>
+      </div>
+
+      <div id="wallet-result" class="wallet-result">
+        <div class="wallet-msg">กรอก Public Key แล้วกด “ตรวจยอดกระเป๋า” เพื่อตรวจสอบยอด Test-π และ TECDPNA</div>
+      </div>
+    </div>
+
+    <p class="notice">
+      <strong>คำชี้แจงสำคัญ:</strong> โทเค็น TECDPNA ใช้สำหรับทดสอบระบบบน Pi Testnet เท่านั้น (ยังไม่เปิดซื้อขายหรือเก็งกำไรอย่างเป็นทางการ)
+    </p>
+
+    <div class="actions">
+      <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
+      <a href="https://minepi.com" target="_blank" rel="noopener" class="btn btn-outline">เว็บไซต์ทางการ Pi Network</a>
+    </div>
+
+    <footer class="footer">
+      <div><strong>สำนักงานใหญ่:</strong> เลขที่ ๓๔/๑๐ หมู่ที่ ๕ ตำบลสามชุก อำเภอสามชุก จังหวัดสุพรรณบุรี ๗๒๑๓๐</div>
+      <div>โทรศัพท์: ๐๖๓-๑๙๐-๖๔๗๘</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var ASSET_CODE = "TECDPNA";
+      var ISSUER_KEY = "GAJVDPB4FIVXZO6DPCGFDM5YXEEKTRR3FCFAI5YXXK5JHXJD7NMTBFDS";
+      var HORIZON = "https://api.testnet.minepi.com";
+      var PUBKEY_RE = /^G[A-Z2-7]{55}$/;
+
+      function formatAmount(raw) {
+        var parts = String(raw || "0").split(".");
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        var decPart = parts[1] ? parts[1].replace(/0+$/, "") : "";
+        return decPart ? intPart + "." + decPart : intPart;
+      }
+
+      function shortKey(k) {
+        return k && k.length > 14 ? k.slice(0, 6) + "..." + k.slice(-6) : (k || "");
+      }
+
+      var coinImg = document.getElementById("coin-img");
+      var coinFallback = document.getElementById("coin-fallback");
+      var triedRelative = false;
+      coinImg.addEventListener("error", function () {
+        if (!triedRelative) {
+          triedRelative = true;
+          coinImg.src = "logo.jpg";
+        } else {
+          coinImg.style.display = "none";
+          coinFallback.classList.add("show");
+        }
+      });
+
+      var tomlEl = document.getElementById("toml-status");
+      fetch("/.well-known/pi.toml", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          tomlEl.style.color = "#4ADE80";
+          tomlEl.textContent = "/.well-known/pi.toml (พร้อมใช้งาน)";
+        })
+        .catch(function () {
+          tomlEl.style.color = "#F87171";
+          tomlEl.textContent = "/.well-known/pi.toml (ยังเปิดไม่ได้)";
+        });
+
+      var copyBtn = document.getElementById("copy-issuer");
+      var issuerKeyText = document.getElementById("issuer-key").textContent.trim();
+      function showCopied() {
+        copyBtn.textContent = "คัดลอกแล้ว";
+        setTimeout(function () { copyBtn.textContent = "คัดลอก"; }, 2000);
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { if (document.execCommand("copy")) showCopied(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(issuerKeyText).then(showCopied).catch(function () { fallbackCopy(issuerKeyText); });
+        } else {
+          fallbackCopy(issuerKeyText);
+        }
+      });
+
+      var supplyEl = document.getElementById("stat-supply");
+      var holdersEl = document.getElementById("stat-holders");
+      fetch(HORIZON + "/assets?asset_code=" + encodeURIComponent(ASSET_CODE) + "&asset_issuer=" + encodeURIComponent(ISSUER_KEY), { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          var records = data && data._embedded && Array.isArray(data._embedded.records) ? data._embedded.records : [];
+          if (records.length === 0) {
+            supplyEl.textContent = "ยังไม่พบข้อมูลการออกเหรียญ";
+            holdersEl.textContent = "0";
+            return;
+          }
+          var rec = records[0];
+          var totalAmount = rec.amount !== undefined ? rec.amount : (rec.balances && rec.balances.authorized !== undefined ? rec.balances.authorized : "0");
+          var holders = rec.num_accounts !== undefined ? rec.num_accounts : (rec.accounts && rec.accounts.authorized !== undefined ? rec.accounts.authorized : 0);
+          supplyEl.textContent = formatAmount(totalAmount) + " " + ASSET_CODE;
+          holdersEl.textContent = formatAmount(holders) + " กระเป๋า";
+        })
+        .catch(function () {
+          supplyEl.textContent = "เชื่อมต่อ Testnet ไม่สำเร็จ";
+          holdersEl.textContent = "—";
+        });
+
+      var walletInput = document.getElementById("wallet-input");
+      var checkBtn = document.getElementById("check-wallet-btn");
+      var issuerBtn = document.getElementById("check-issuer-btn");
+      var resultEl = document.getElementById("wallet-result");
+
+      function showMsg(text, isErr) {
+        resultEl.textContent = "";
+        var div = document.createElement("div");
+        div.className = "wallet-msg" + (isErr ? " error" : "");
+        div.textContent = text;
+        resultEl.appendChild(div);
+      }
+
+      function createTokenRow(opts) {
+        var row = document.createElement("div");
+        row.className = "token-item" + (opts.official ? " official" : "");
+        var meta = document.createElement("div");
+        meta.className = "token-meta";
+        var line = document.createElement("div");
+        line.className = "token-title-line";
+        var code = document.createElement("span");
+        code.className = "token-code";
+        code.textContent = opts.title;
+        line.appendChild(code);
+        if (opts.badge) {
+          var tag = document.createElement("span");
+          tag.className = "token-tag" + (opts.warn ? " warn" : "");
+          tag.textContent = opts.badge;
+          line.appendChild(tag);
+        }
+        meta.appendChild(line);
+        if (opts.sub) {
+          var sub = document.createElement("span");
+          sub.className = "token-sub";
+          sub.textContent = opts.sub;
+          meta.appendChild(sub);
+        }
+        var bal = document.createElement("div");
+        bal.className = "token-balance";
+        bal.textContent = opts.balance;
+        row.appendChild(meta);
+        row.appendChild(bal);
+        return row;
+      }
+
+      function checkWallet(pkRaw) {
+        var pk = (pkRaw || "").trim();
+        if (!PUBKEY_RE.test(pk)) {
+          showMsg("รูปแบบ Public Key ไม่ถูกต้อง (ต้องขึ้นต้นด้วย G และยาว 56 ตัวอักษรภาษาอังกฤษตัวใหญ่/เลข 2-7)", true);
+          return;
+        }
+        checkBtn.disabled = true;
+        issuerBtn.disabled = true;
+        showMsg("กำลังดึงยอดจาก Pi Testnet สำหรับ " + shortKey(pk) + "...", false);
+
+        fetch(HORIZON + "/accounts/" + encodeURIComponent(pk), { cache: "no-store" })
+          .then(function (r) {
+            if (r.status === 404) return { notFound: true };
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            resultEl.textContent = "";
+            if (data && data.notFound) {
+              showMsg("ยังไม่พบบัญชี " + shortKey(pk) + " บนเครือข่าย Pi Testnet (อาจยังไม่ได้เปิดใช้งานหรือรับ Test-π)", false);
+              return;
+            }
+            var balances = Array.isArray(data.balances) ? data.balances.slice() : [];
+            var hasOfficialTrustline = balances.some(function (b) {
+              return b.asset_type !== "native" && b.asset_code === ASSET_CODE && b.asset_issuer === ISSUER_KEY;
+            });
+            var headerMsg = document.createElement("div");
+            headerMsg.className = "wallet-msg";
+            headerMsg.textContent = pk === ISSUER_KEY
+              ? "บัญชีผู้ออกเหรียญ (Issuer): " + shortKey(pk)
+              : "กระเป๋า: " + shortKey(pk) + (hasOfficialTrustline ? " — เปิด Trustline ของ TECDPNA (ทางการ) แล้ว" : " — ยังไม่ได้เปิด Trustline ของ TECDPNA (ทางการ)");
+            resultEl.appendChild(headerMsg);
+
+            balances.sort(function (a, b) {
+              if (a.asset_type === "native") return -1;
+              if (b.asset_type === "native") return 1;
+              var aOff = a.asset_code === ASSET_CODE && a.asset_issuer === ISSUER_KEY ? 0 : 1;
+              var bOff = b.asset_code === ASSET_CODE && b.asset_issuer === ISSUER_KEY ? 0 : 1;
+              return aOff - bOff || String(a.asset_code || "").localeCompare(String(b.asset_code || ""));
+            });
+
+            balances.forEach(function (b) {
+              if (b.asset_type === "native") {
+                resultEl.appendChild(createTokenRow({
+                  title: "Test-π (Native)",
+                  sub: "ยอดเหรียญหลักสำหรับค่าธรรมเนียมและสำรอง Trustline",
+                  balance: formatAmount(b.balance) + " π",
+                  official: false
+                }));
+              } else if (b.asset_type === "liquidity_pool_shares") {
+                resultEl.appendChild(createTokenRow({
+                  title: "LP Shares",
+                  sub: "Pool ID: " + shortKey(b.liquidity_pool_id),
+                  balance: formatAmount(b.balance),
+                  official: false
+                }));
+              } else {
+                var isSameCode = b.asset_code === ASSET_CODE;
+                var isOfficial = isSameCode && b.asset_issuer === ISSUER_KEY;
+                resultEl.appendChild(createTokenRow({
+                  title: b.asset_code || "UNKNOWN",
+                  badge: isOfficial ? "TECDPNA ทางการ" : (isSameCode ? "Issuer อื่น" : ""),
+                  warn: isSameCode && !isOfficial,
+                  sub: "Issuer: " + shortKey(b.asset_issuer),
+                  balance: formatAmount(b.balance),
+                  official: isOfficial
+                }));
+              }
+            });
+          })
+          .catch(function (err) {
+            showMsg("ดึงข้อมูลไม่สำเร็จ (" + (err && err.message ? err.message : "ตรวจอินเทอร์เน็ตหรือการเชื่อมต่อ API") + ")", true);
+          })
+          .finally(function () {
+            checkBtn.disabled = false;
+            issuerBtn.disabled = false;
+          });
+      }
+
+      checkBtn.addEventListener("click", function () { checkWallet(walletInput.value); });
+      issuerBtn.addEventListener("click", function () { walletInput.value = ISSUER_KEY; checkWallet(ISSUER_KEY); });
+      walletInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); checkWallet(walletInput.value); }
+      });
+    })();
+  </script>
+</body>
+</html>
