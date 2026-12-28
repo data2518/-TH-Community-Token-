@@ -9,14 +9,11 @@
   <style>
     :root {
       --bg-dark: #0b0618;
-      --bg-mid: #1a0f33;
       --card-bg: rgba(255, 255, 255, 0.045);
       --border-glass: rgba(255, 255, 255, 0.12);
       --pi-purple: #593B8B;
-      --pi-purple-glow: #8B5CF6;
       --pi-gold: #F5B041;
       --pi-gold-bright: #FFE89A;
-      --pi-gold-deep: #B9770E;
       --text-main: #F8FAFC;
       --text-soft: #CBD5E1;
       --text-muted: #94A3B8;
@@ -24,11 +21,7 @@
       --err-red: #F87171;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Prompt', system-ui, -apple-system, sans-serif;
@@ -44,9 +37,7 @@
       padding: 28px 18px 40px;
     }
 
-    button, input {
-      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
-    }
+    button, input { font-family: 'Prompt', system-ui, -apple-system, sans-serif; }
 
     .container {
       max-width: 760px;
@@ -57,12 +48,10 @@
       border: 1px solid var(--border-glass);
       border-radius: 24px;
       padding: 36px;
-      box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* ===== HERO HEADER & GLOWING COIN STAGE ===== */
+    /* ===== HERO & GLOWING COIN ===== */
     .header {
       display: flex;
       align-items: center;
@@ -70,12 +59,9 @@
       margin-bottom: 26px;
       padding: 22px 24px;
       border-radius: 20px;
-      background:
-        radial-gradient(circle at 18% 50%, rgba(245, 176, 65, 0.13), rgba(89, 59, 139, 0.22) 45%, rgba(11, 6, 24, 0.65) 100%);
+      background: radial-gradient(circle at 18% 50%, rgba(245, 176, 65, 0.13), rgba(89, 59, 139, 0.22) 45%, rgba(11, 6, 24, 0.65) 100%);
       border: 1px solid rgba(245, 176, 65, 0.26);
-      box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(255, 232, 154, 0.16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 232, 154, 0.16);
       position: relative;
       overflow: hidden;
     }
@@ -90,51 +76,34 @@
       justify-content: center;
     }
 
-    /* รัศมีเรืองแสงนุ่มด้านหลังเหรียญ */
     .coin-halo {
       position: absolute;
       width: 162px;
       height: 162px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(255, 232, 154, 0.62) 0%,
-        rgba(245, 176, 65, 0.34) 38%,
-        rgba(139, 92, 246, 0.22) 64%,
-        rgba(139, 92, 246, 0) 78%
-      );
+      background: radial-gradient(circle, rgba(255, 232, 154, 0.62) 0%, rgba(245, 176, 65, 0.34) 38%, rgba(139, 92, 246, 0.22) 64%, rgba(139, 92, 246, 0) 78%);
       filter: blur(12px);
       animation: haloPulse 3.6s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* วงแหวนแสงสีทอง-ม่วงหมุนรอบเหรียญ */
     .coin-orbit {
       position: absolute;
       width: 146px;
       height: 146px;
       border-radius: 50%;
       padding: 3px;
-      background: conic-gradient(
-        from 0deg,
-        #fff5c7,
-        #f5b041,
-        #9b6dff,
-        #4c1d95,
-        #f5b041,
-        #fff5c7
-      );
+      background: conic-gradient(from 0deg, #fff5c7, #f5b041, #9b6dff, #4c1d95, #f5b041, #fff5c7);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      box-shadow: 0 0 22px rgba(245, 176, 65, 0.45);
+      filter: drop-shadow(0 0 10px rgba(245, 176, 65, 0.55));
       animation: orbitSpin 8s linear infinite;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* กรอบเหรียญทรงกลมตัดพื้นหลังขาวและสร้างมิติขอบโลหะ */
     .coin-frame {
       position: relative;
       width: 132px;
@@ -156,7 +125,6 @@
       z-index: 2;
     }
 
-    /* ลำแสงแวววาววิ่งพาดหน้าเหรียญ */
     .coin-frame::after {
       content: "";
       position: absolute;
@@ -164,14 +132,7 @@
       left: -135%;
       width: 58%;
       height: 150%;
-      background: linear-gradient(
-        112deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 245, 200, 0.50) 46%,
-        rgba(255, 255, 255, 0.88) 52%,
-        rgba(255, 245, 200, 0.20) 62%,
-        rgba(255, 255, 255, 0) 100%
-      );
+      background: linear-gradient(112deg, rgba(255, 255, 255, 0) 0%, rgba(255, 245, 200, 0.50) 46%, rgba(255, 255, 255, 0.88) 52%, rgba(255, 245, 200, 0.20) 62%, rgba(255, 255, 255, 0) 100%);
       transform: skewX(-22deg);
       mix-blend-mode: screen;
       animation: shineSweep 4s ease-in-out infinite;
@@ -181,14 +142,10 @@
 
     .coin-frame:hover {
       transform: scale(1.06);
-      box-shadow:
-        0 0 0 4px rgba(255, 232, 154, 0.42),
-        0 0 38px rgba(245, 176, 65, 0.85),
-        0 16px 34px rgba(0, 0, 0, 0.72),
-        inset 0 0 22px rgba(255, 232, 154, 0.45);
+      box-shadow: 0 0 0 4px rgba(255, 232, 154, 0.42), 0 0 38px rgba(245, 176, 65, 0.85), 0 16px 34px rgba(0, 0, 0, 0.72), inset 0 0 22px rgba(255, 232, 154, 0.45);
     }
 
-    /* หากรูป /logo.jpg ยังมีขอบขาวบาง ๆ โผล่รอบวง ให้ปรับ transform: scale(1.04) เป็น scale(1.12) */
+    /* ถ้าขอบขาวในรูปยังโผล่ ให้ปรับ scale(1.04) เป็น scale(1.12) */
     .coin-img {
       width: 100%;
       height: 100%;
@@ -197,14 +154,11 @@
       display: block;
       transform: scale(1.04);
       filter: contrast(1.12) saturate(1.20) brightness(1.05);
-      transition: filter 0.3s ease, transform 0.3s ease;
+      transition: filter 0.3s ease;
     }
 
-    .coin-frame:hover .coin-img {
-      filter: contrast(1.18) saturate(1.28) brightness(1.10);
-    }
+    .coin-frame:hover .coin-img { filter: contrast(1.18) saturate(1.28) brightness(1.10); }
 
-    /* ตราสัญลักษณ์สำรองหากหาไฟล์รูปไม่พบ */
     .coin-fallback {
       display: none;
       width: 100%;
@@ -216,28 +170,10 @@
       color: #241046;
       text-align: center;
     }
+    .coin-fallback.show { display: flex; }
+    .coin-fallback strong { font-size: 36px; line-height: 1; font-weight: 700; letter-spacing: 1px; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45); }
+    .coin-fallback span { margin-top: 4px; font-size: 9.5px; font-weight: 600; letter-spacing: 1.5px; color: #2d1258; }
 
-    .coin-fallback.show {
-      display: flex;
-    }
-
-    .coin-fallback strong {
-      font-size: 36px;
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .coin-fallback span {
-      margin-top: 4px;
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      color: #2d1258;
-    }
-
-    /* ประกายแสงดาว 4 แฉกรอบเหรียญ */
     .sparkle {
       position: absolute;
       background: radial-gradient(circle, #ffffff 0%, #ffe89a 55%, rgba(245, 176, 65, 0) 100%);
@@ -246,16 +182,12 @@
       z-index: 4;
       animation: twinkle 2.8s ease-in-out infinite;
     }
-
     .sparkle.s1 { top: 8px; right: 12px; width: 15px; height: 15px; animation-delay: 0s; }
     .sparkle.s2 { top: 34px; left: 4px; width: 11px; height: 11px; animation-delay: 0.9s; }
     .sparkle.s3 { bottom: 14px; right: 8px; width: 12px; height: 12px; animation-delay: 1.6s; }
     .sparkle.s4 { bottom: 24px; left: 16px; width: 10px; height: 10px; animation-delay: 2.2s; }
 
-    .hero-text {
-      min-width: 0;
-    }
-
+    .hero-text { min-width: 0; }
     .badge {
       display: inline-block;
       padding: 4px 12px;
@@ -273,20 +205,164 @@
       font-weight: 700;
       letter-spacing: -0.3px;
       line-height: 1.2;
+      color: var(--pi-gold-bright);
       background: linear-gradient(90deg, #fff6cf 0%, #f5b041 55%, #f8fafc 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .org { color: var(--text-main); font-size: 14.5px; margin-top: 5px; line-height: 1.5; }
+    .org-en { color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+
+    /* ===== CONTENT ===== */
+    h2 { font-size: 16px; font-weight: 600; color: var(--pi-gold); margin: 28px 0 12px; }
+    .desc { color: var(--text-soft); line-height: 1.8; font-size: 14.5px; font-weight: 300; }
+    .statement {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--pi-gold);
+      background: rgba(245, 176, 65, 0.07);
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #F1F5F9;
     }
 
-    .org {
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pillar {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 15px 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .pillar:hover { border-color: rgba(245, 176, 65, 0.4); transform: translateY(-1px); }
+    .pillar strong { display: block; font-size: 14px; font-weight: 600; color: #FFF; margin-bottom: 5px; }
+    .pillar span { font-size: 13px; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
+
+    ul.goals { list-style: none; }
+    ul.goals li {
+      position: relative;
+      padding: 9px 0 9px 22px;
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 300;
+      color: var(--text-soft);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    ul.goals li:last-child { border-bottom: none; }
+    ul.goals li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 18px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pi-gold);
+      box-shadow: 0 0 8px rgba(245, 176, 65, 0.7);
+    }
+    .non-political { margin-top: 10px; font-size: 13px; color: var(--text-muted); font-style: italic; }
+
+    /* ===== SPECS & WALLET PANEL ===== */
+    .spec-box {
+      background: rgba(0, 0, 0, 0.30);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      gap: 12px;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-label { color: var(--text-muted); flex-shrink: 0; }
+    .spec-val-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+    .spec-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; color: #E2E8F0; word-break: break-all; text-align: right; }
+
+    .copy-btn {
+      background: rgba(245, 176, 65, 0.14);
+      color: var(--pi-gold);
+      border: 1px solid rgba(245, 176, 65, 0.38);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .copy-btn:hover { background: rgba(245, 176, 65, 0.26); }
+
+    .wallet-panel {
+      background: linear-gradient(145deg, rgba(89, 59, 139, 0.16), rgba(0, 0, 0, 0.36));
+      border: 1px solid rgba(245, 176, 65, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .asset-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; padding: 11px 13px; }
+    .stat-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .stat-value { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 600; color: var(--pi-gold-bright); word-break: break-word; }
+    .wallet-help { font-size: 12.5px; color: var(--text-soft); line-height: 1.6; margin-bottom: 10px; font-weight: 300; }
+
+    .wallet-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .wallet-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(7, 4, 16, 0.78);
       color: var(--text-main);
-      font-size: 14.5px;
-      margin-top: 5px;
-      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .wallet-input:focus { border-color: var(--pi-gold); box-shadow: 0 0 0 3px rgba(245, 176, 65, 0.16); }
+
+    .wallet-btn { padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 0; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .wallet-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .wallet-btn-check { background: linear-gradient(135deg, #f5b041, #ffd670); color: #161024; }
+    .wallet-btn-check:hover:not(:disabled) { transform: translateY(-1px); }
+    .wallet-btn-issuer { background: rgba(139, 92, 246, 0.22); color: #e9d5ff; border: 1px solid rgba(167, 139, 250, 0.4); }
+    .wallet-btn-issuer:hover:not(:disabled) { background: rgba(139, 92, 246, 0.34); }
+
+    .wallet-result { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .wallet-msg { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; padding: 8px 10px; background: rgba(0, 0, 0, 0.24); border-radius: 8px; }
+    .wallet-msg.error { color: var(--err-red); border: 1px solid rgba(248, 113, 113, 0.3); }
+
+    .token-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .token-item.official { background: linear-gradient(90deg, rgba(245, 176, 65, 0.16), rgba(89, 59, 139, 0.22)); border-color: rgba(245, 176, 65, 0.45); box-shadow: 0 0 18px rgba(245, 176, 65, 0.12); }
+    .token-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .token-title-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .token-code { font-size: 14px; font-weight: 600; color: var(--text-main); }
+    .token-item.official .token-code { color: var(--pi-gold-bright); }
+    .token-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 99px; font-weight: 600; background: rgba(74, 222, 128, 0.16); color: var(--ok-green); border: 1px solid rgba(74, 222, 128, 0.35); }
+    .token-tag.warn { background: rgba(248, 113, 113, 0.14); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+    .token-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--text-muted); word-break: break-all; }
+    .token-balance { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 600; color: var(--pi-gold-bright); text-align: right; white-space: nowrap; }
+
+    .notice {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      border: 1px dashed rgba(245, 176, 65, 0.35);
+      background: rgba(245, 176, 65, 0.04);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
     }
 
-    .org-en {
-      color: var(--text-muted);
-      font-size: 12.5px;
-      margin-top: 2px;
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.2s ease; }
+    .btn-primary { background: linear-gradient(135deg, #f5b041, #ffcf6e); color: #151022; box-shadow: 0 8px 20px rgba(245, 176, 65, 0.22); }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-
