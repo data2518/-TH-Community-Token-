@@ -1,0 +1,45 @@
+import re
+import json
+
+def parse_script_to_json(raw_script: str, output_file: str = "script_breakdown.json"):
+    """แยกโครงสร้างบทภาพยนตร์ตามฉาก และบันทึกเป็นไฟล์ JSON"""
+    
+    # แบ่งข้อความออกเป็นท่อนๆ โดยจับจากคำว่า "ฉากที่ [ตัวเลข]:"
+    scene_pattern = r"(ฉากที่\s*\d+:.*?)(?=ฉากที่\s*\d+:|$)"
+    scenes_raw = re.findall(scene_pattern, raw_script, re.DOTALL)
+    
+    parsed_scenes = []
+    
+    for index, block in enumerate(scenes_raw, start=1):
+        # ดึงชื่อฉาก สถานที่ และเวลา (ถ้าหาไม่เจอจะระบุว่า "ไม่ระบุ")
+        title_match = re.search(r"ฉากที่\s*\d+:\s*([^\n]+?)(?=สถานที่:|$)", block)
+        loc_match = re.search(r"สถานที่:\s*(.*?)(?=—|เวลา:|$)", block)
+        time_match = re.search(r"เวลา:\s*([^\n]+)", block)
+        
+        scene_data = {
+            "scene_number": index,
+            "title": title_match.group(1).strip() if title_match else "ไม่ระบุ",
+            "location": loc_match.group(1).strip() if loc_match else "ไม่ระบุ",
+            "time": time_match.group(1).strip() if time_match else "ไม่ระบุ",
+            "content": block.strip() # เนื้อหาและบทพูดทั้งหมดของฉากนั้น
+        }
+        parsed_scenes.append(scene_data)
+        
+    # บันทึกผลลัพธ์ลงไฟล์ JSON โดยรองรับภาษาไทย (ensure_ascii=False)
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(parsed_scenes, f, ensure_ascii=False, indent=4)
+        
+    print(f"แปลงข้อมูลสำเร็จ! พบทั้งหมด {len(parsed_scenes)} ฉาก บันทึกไว้ที่ {output_file}")
+    return parsed_scenes
+
+# --- ตัวอย่างการเรียกใช้งาน ---
+if __name__ == "__main__":
+    sample_script = """
+    ฉากที่ 1: เช้าที่เงียบกว่าเคย
+    สถานที่: ตลาดชุมชนเก่าแก่ — เวลา: เช้าตรู่
+    แสงแดดยามเช้าสีทองอ่อนลอดผ่านหลังคาสังกะสีเก่าๆ...
+    ฉากที่ 2: โล่สีทองกลางศาลาชุมชน
+    สถานที่: ศาลาประชาคมกลางหมู่บ้าน — เวลา: บ่ายวันเสาร์
+    โต๊ะไม้ยาวถูกจัดเรียงอย่างเรียบง่าย...
+    """
+    parse_script_to_json(sample_script)
