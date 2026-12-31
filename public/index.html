@@ -6,6 +6,8 @@
   <title>TECDPNA Token | สมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.)</title>
   <meta name="description" content="โทเค็น TECDPNA สำหรับการทดสอบบนเครือข่าย Pi Testnet ของสมาคมเครือข่าย Pi เพื่อพัฒนาชุมชนเศรษฐกิจไทย (ส.คพชศท.) ส่งเสริมองค์ความรู้ เครือข่ายจิตอาสา และเศรษฐกิจชุมชนอย่างยั่งยืน" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Pi Network SDK -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg-dark: #0b0618;
@@ -358,13 +360,31 @@
       background: rgba(245, 176, 65, 0.04);
       border-radius: 10px;
       padding: 12px 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* ===== PI AUTH BOX ===== */
+    .pi-auth-box {
+      background: rgba(89, 59, 139, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .pi-auth-status {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
     }
 
     .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.2s ease; }
+    .btn { flex: 1; min-width: 180px; text-align: center; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s ease; }
     .btn-primary { background: linear-gradient(135deg, #f5b041, #ffcf6e); color: #151022; box-shadow: 0 8px 20px rgba(245, 176, 65, 0.22); }
     .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-pi { width: 100%; background: linear-gradient(135deg, #593B8B, #7c3aed); color: #ffffff; border: 1px solid rgba(255, 232, 154, 0.35); box-shadow: 0 6px 20px rgba(89, 59, 139, 0.38); }
+    .btn-pi:hover { opacity: 0.95; transform: translateY(-1px); }
     .btn-outline { border: 1px solid var(--border-glass); color: var(--text-main); background: rgba(255, 255, 255, 0.03); }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
     .btn:focus-visible, .copy-btn:focus-visible, .wallet-btn:focus-visible { outline: 2px solid var(--pi-gold); outline-offset: 2px; }
@@ -516,6 +536,12 @@
     <p class="notice">
       <strong>คำชี้แจงสำคัญ:</strong> โทเค็น TECDPNA ใช้สำหรับทดสอบระบบบน Pi Testnet เท่านั้น (ยังไม่เปิดซื้อขายหรือเก็งกำไรอย่างเป็นทางการ)
     </p>
+
+    <!-- ส่วนเชื่อมต่อ Pi Auth -->
+    <div class="pi-auth-box">
+      <button type="button" class="btn btn-pi" id="pi-login-btn">เชื่อมต่อบัญชีด้วย Pi (Pi Auth)</button>
+      <p class="pi-auth-status" id="pi-auth-status">เปิดผ่าน Pi Browser เพื่อทดสอบการยืนยันตัวตน</p>
+    </div>
 
     <div class="actions">
       <a href="/.well-known/pi.toml" target="_blank" rel="noopener" class="btn btn-primary">ตรวจสอบไฟล์ pi.toml</a>
@@ -750,6 +776,47 @@
       walletInput.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); checkWallet(walletInput.value); }
       });
+
+      // เริ่มต้น Pi SDK และเชื่อมต่อ Pi Auth
+      var piLoginBtn = document.getElementById("pi-login-btn");
+      var piAuthStatus = document.getElementById("pi-auth-status");
+
+      if (typeof window.Pi !== "undefined") {
+        try {
+          window.Pi.init({ version: "2.0", sandbox: true });
+        } catch (e) {
+          console.error("Pi.init error:", e);
+        }
+      }
+
+      if (piLoginBtn) {
+        piLoginBtn.addEventListener("click", async function () {
+          if (typeof window.Pi === "undefined") {
+            piAuthStatus.style.color = "#F87171";
+            piAuthStatus.textContent = "ไม่พบ Pi SDK กรุณาเปิดหน้าเว็บนี้ผ่านแอป Pi Browser";
+            return;
+          }
+
+          piAuthStatus.style.color = "#F5B041";
+          piAuthStatus.textContent = "กำลังเชื่อมต่อกับ Pi Network...";
+
+          try {
+            var scopes = ["username", "payments"];
+            function onIncompletePaymentFound(payment) {
+              console.log("พบรายการชำระเงินที่ยังไม่เสร็จสมบูรณ์:", payment);
+            }
+
+            var auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+            piAuthStatus.style.color = "#4ADE80";
+            piAuthStatus.textContent = "ยืนยันตัวตนสำเร็จ! ยินดีต้อนรับคุณ @" + auth.user.username;
+            piLoginBtn.textContent = "เชื่อมต่อแล้ว (@" + auth.user.username + ")";
+          } catch (error) {
+            console.error("Pi Auth Error:", error);
+            piAuthStatus.style.color = "#F87171";
+            piAuthStatus.textContent = "เชื่อมต่อไม่สำเร็จ กรุณาเปิดผ่าน Pi Browser และลองใหม่อีกครั้ง";
+          }
+        });
+      }
     })();
   </script>
 </body>
